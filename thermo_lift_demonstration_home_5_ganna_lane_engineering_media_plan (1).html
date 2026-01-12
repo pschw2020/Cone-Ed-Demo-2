@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ThermoLift Demonstration Home — 5 Ganna Lane</title>
+  <meta name="description" content="Two-track plan (Engineering + Media) to deliver a 3‑week, press‑ready ThermoLift demonstration home and museum narrative." />
+  <style>
+    :root{
+      --bg: #0b0f17;
+      --panel: rgba(255,255,255,0.06);
+      --panel2: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.12);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.68);
+      --muted2: rgba(255,255,255,0.58);
+      --accent: #7dd3fc; /* sky */
+      --accent2: #a78bfa; /* violet */
+      --good: #34d399;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+      --shadow: 0 12px 40px rgba(0,0,0,0.45);
+      --radius: 18px;
+      --radius2: 14px;
+      --max: 1120px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    /* Avoid fixed-height quirks in embedded previews */
+    body{min-height:100vh; overflow-y:auto}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 500px at 10% 5%, rgba(125,211,252,0.18), transparent 60%),
+        radial-gradient(700px 450px at 90% 10%, rgba(167,139,250,0.16), transparent 60%),
+        radial-gradient(900px 650px at 50% 110%, rgba(52,211,153,0.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a{color:inherit; text-decoration:none}
+    a:hover{opacity:0.92}
+
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px 18px 72px}
+
+    /* Top Nav */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11,15,23,0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 12px 18px;
+      display:flex;
+      align-items:center;
+      gap: 14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      white-space: nowrap;
+    }
+
+    .dot{
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(125,211,252,0.12);
+    }
+
+    .brand span{font-weight: 650; letter-spacing: 0.2px; font-size: 14px;}
+
+    .nav-links{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-left: auto;
+      justify-content: flex-end;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 13px;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+
+    .pill:hover{transform: translateY(-1px); background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.18); color: rgba(255,255,255,0.82)}
+
+    /* Header */
+    header.hero{
+      margin-top: 18px;
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header.hero:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(500px 220px at 20% 30%, rgba(125,211,252,0.15), transparent 60%),
+        radial-gradient(420px 220px at 80% 25%, rgba(167,139,250,0.14), transparent 60%);
+      pointer-events:none;
+    }
+
+    .hero h1{
+      margin:0 0 10px;
+      font-size: clamp(26px, 4vw, 40px);
+      letter-spacing: -0.6px;
+    }
+
+    .hero p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 76ch;
+    }
+
+    .hero-grid{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns: 1fr}
+      .nav-inner{flex-wrap:wrap}
+      .nav-links{margin-left:0; justify-content:flex-start}
+    }
+
+    .kpi{
+      padding: 14px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .kpi .row{display:flex; gap: 12px; flex-wrap: wrap; align-items: center}
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.18);
+      color: rgba(255,255,255,0.82);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .tag b{font-weight: 650;}
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.80);
+    }
+
+    .badge.good{border-color: rgba(52,211,153,0.35); background: rgba(52,211,153,0.10)}
+    .badge.warn{border-color: rgba(251,191,36,0.35); background: rgba(251,191,36,0.10)}
+
+    /* Sections */
+    section{
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.04);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    section h2{
+      margin: 0 0 12px;
+      font-size: 20px;
+      letter-spacing: -0.2px;
+    }
+
+    section p{margin: 0 0 12px; color: var(--muted)}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .card{
+      padding: 14px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    }
+
+    .card h3{
+      margin: 0 0 8px;
+      font-size: 15px;
+      letter-spacing: -0.1px;
+    }
+
+    .card p{margin: 0; color: var(--muted2); font-size: 14px}
+
+    .card ul{margin:10px 0 0; padding-left: 18px; color: var(--muted2); font-size: 14px}
+    .card li{margin: 6px 0}
+
+    .span-6{grid-column: span 6}
+    .span-7{grid-column: span 7}
+    .span-5{grid-column: span 5}
+    .span-4{grid-column: span 4}
+    .span-8{grid-column: span 8}
+    .span-12{grid-column: span 12}
+
+    @media (max-width: 900px){
+      .span-6,.span-7,.span-5,.span-4,.span-8{grid-column: span 12}
+    }
+
+    .callout{
+      border: 1px solid rgba(125,211,252,0.28);
+      background: linear-gradient(180deg, rgba(125,211,252,0.10), rgba(255,255,255,0.03));
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px){
+      .split{grid-template-columns: 1fr}
+    }
+
+    .timeline{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .titem{
+      display:flex;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .titem .num{
+      flex: 0 0 auto;
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight: 700;
+      color: rgba(255,255,255,0.90);
+      background: rgba(125,211,252,0.14);
+      border: 1px solid rgba(125,211,252,0.22);
+    }
+
+    .titem .body{min-width: 0}
+    .titem .body .title{font-weight: 650; font-size: 14px}
+    .titem .body .desc{color: var(--muted2); font-size: 13px; margin-top: 2px}
+
+    .kbd{
+      font-family: var(--mono);
+      padding: 2px 7px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.25);
+      color: rgba(255,255,255,0.86);
+      font-size: 12px;
+    }
+
+    footer{
+      margin-top: 22px;
+      color: var(--muted2);
+      font-size: 13px;
+      text-align:center;
+      padding: 18px 10px;
+    }
+
+    .small{font-size: 13px; color: var(--muted2)}
+
+    .hr{
+      height:1px;
+      background: rgba(255,255,255,0.10);
+      margin: 14px 0;
+    }
+
+    .chips{display:flex; gap: 8px; flex-wrap: wrap; margin-top: 10px}
+
+    /* Reference image gallery */
+    .gallery{display:grid; grid-template-columns: repeat(12, 1fr); gap: 12px; align-items: stretch; margin-top: 12px}
+    .gitem{grid-column: span 6; padding: 12px; border-radius: var(--radius2); border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); box-shadow: 0 8px 24px rgba(0,0,0,0.22)}
+    .gitem h4{margin:0 0 8px; font-size: 14px; letter-spacing: -0.1px}
+    .gitem p{margin:0 0 10px; color: var(--muted2); font-size: 13px}
+    .gitem img{width:100%; height:auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.10); background: rgba(0,0,0,0.25); cursor: zoom-in}
+    @media (max-width: 900px){ .gitem{grid-column: span 12} }
+
+    /* Lightbox */
+    .lightbox{position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding: 18px; background: rgba(0,0,0,0.78); z-index: 200}
+    .lightbox.open{display:flex}
+    .lightbox-card{max-width: min(1100px, 96vw); max-height: 92vh; overflow:auto; border-radius: 18px; border: 1px solid rgba(255,255,255,0.14); background: rgba(11,15,23,0.92); box-shadow: 0 18px 60px rgba(0,0,0,0.55)}
+    .lightbox-head{display:flex; align-items:center; justify-content:space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.10)}
+    .lightbox-title{font-weight: 650; font-size: 13px; color: rgba(255,255,255,0.86)}
+    .lightbox-close{appearance:none; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.86); border-radius: 999px; padding: 7px 10px; cursor:pointer}
+    .lightbox-body{padding: 12px 14px}
+    .lightbox-body img{width:100%; height:auto; border-radius: 14px; border: 1px solid rgba(255,255,255,0.10)}
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.80);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .chip .dot2{width:8px;height:8px;border-radius:50%}
+    .dot2.eng{background: var(--accent)}
+    .dot2.med{background: var(--accent2)}
+    .dot2.ops{background: var(--good)}
+
+    /* Anchor offset for sticky nav */
+    [id]{scroll-margin-top: 84px;}
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Jump to top">
+        <span class="dot" aria-hidden="true"></span>
+        <span>ThermoLift Demo Home</span>
+      </a>
+      <div class="nav-links" role="navigation">
+        <a class="pill" href="#overview">Overview</a>
+        <a class="pill" href="#success">Success Criteria</a>
+        <a class="pill" href="#parallel">Parallel Tracks</a>
+        <a class="pill" href="#engineering">Engineering</a>
+        <a class="pill" href="#plans">Floor Plans</a>
+        <a class="pill" href="#media">Media & Museum</a>
+        <a class="pill" href="#comms">Comms “Central Brain”</a>
+        <a class="pill" href="#team">Team & Roles</a>
+        <a class="pill" href="#sprint">3‑Week Sprint</a>
+        <a class="pill" href="#next">Immediate Next Steps</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="wrap">
+    <header class="hero">
+      <h1>5 Ganna Lane — Demonstration Home Program</h1>
+      <p>
+        A <b>3‑week, press‑ready</b> ThermoLift retrofit: a real home turned into a dual-purpose facility.
+        <b>Engineering execution</b> (HVAC/hydronics + M&V + black‑start) runs in parallel with a <b>media/museum build</b>
+        (storytelling, exhibits, and daily content for the natural gas world).
+      </p>
+
+      <div class="hero-grid">
+        <div class="kpi">
+          <div class="row">
+            <span class="tag"><b>Location</b> 5 Ganna Lane, Huntington, NY</span>
+            <span class="tag"><b>Mode</b> Retrofit + Demo + Rental occupancy</span>
+            <span class="tag"><b>Deadline</b> <span class="badge warn">Show‑ready in 3 weeks</span></span>
+          </div>
+          <div class="hr"></div>
+          <div class="row">
+            <span class="badge good">Parallel tracks</span>
+            <span class="badge">M&V‑ready</span>
+            <span class="badge">Heating + Cooling + DHW</span>
+            <span class="badge">Black‑start “Edison bulb” moment</span>
+          </div>
+          <p class="small" style="margin-top:12px;">
+            Guiding principle: <b>don’t over‑complicate</b> the engineering — it’s a standard HVAC/hydronic install sprint.
+            Differentiators are the ThermoLift equipment, instrumentation, repeatable demo script, and an on-site museum narrative.
+          </p>
+        </div>
+
+        <div class="kpi callout">
+          <h3 style="margin:0 0 8px; font-size:15px;">The unforgettable press moment 💡</h3>
+          <p class="small" style="margin:0;">
+            During a 30‑minute press walkthrough, cut power, black‑start ThermoLift, and illuminate a
+            <b>filament‑style LED “Edison” bulb</b> (ultra‑low power) — then demonstrate heating, cooling, and hot water with live measurements.
+          </p>
+          <div class="chips">
+            <span class="chip"><span class="dot2 eng"></span>Engineering: make it repeatable</span>
+            <span class="chip"><span class="dot2 med"></span>Media: make it unforgettable</span>
+            <span class="chip"><span class="dot2 ops"></span>Ops: keep everyone aligned daily</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="overview">
+      <h2>Program Overview</h2>
+      <p>
+        The demonstration home will showcase ThermoLift as a <b>natural gas heating + cooling + hot water</b> system, with
+        two prototypes installed and instrumented for meaningful measurement & verification (M&V). The house will also function
+        as a <b>museum‑style narrative environment</b>, telling the ThermoLift journey from early Stony Brook origins through ORNL validation to today’s black‑start capability.
+      </p>
+
+      <div class="grid">
+        <div class="card span-6">
+          <h3>House + Systems (as described)</h3>
+          <ul>
+            <li>~2,000–2,500 sq ft, multi‑level; bathrooms, laundry, kitchen, swimming pool</li>
+            <li>Existing: solar, mini‑splits, hydronic baseboard, oil‑fired system near garage</li>
+            <li>ThermoLift plant room + staging + instrumentation inside the garage</li>
+          </ul>
+        </div>
+
+        <div class="card span-6">
+          <h3>Distribution + Terminal Units</h3>
+          <ul>
+            <li>Insulated PEX distribution to <b>Centrix cassettes</b></li>
+            <li>Cassettes accept <b>hot water (heating)</b> and <b>chilled water (cooling)</b></li>
+            <li>Install only where condensate can be eliminated/managed (standard constraint)</li>
+            <li>Airflow visibility for demos via ribbons/streamers at discharge</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="success">
+      <h2>Success Criteria (Show‑Ready)</h2>
+      <p>We’re “show‑ready” when these are true — repeatability matters more than perfection.</p>
+
+      <div class="grid">
+        <div class="card span-6">
+          <h3>Functional outcomes ✅</h3>
+          <ul>
+            <li>Demonstrate <b>heating</b>, <b>cooling</b>, and <b>domestic hot water</b> in a real home environment</li>
+            <li>Visible proof of air movement (ribbons) at selected fan coil discharge</li>
+            <li>Visitor experience: curated tour path, clear labels, minimal clutter</li>
+          </ul>
+        </div>
+        <div class="card span-6">
+          <h3>Measurement + demo outcomes 📈💡</h3>
+          <ul>
+            <li>M&V live: key temperatures, flows, operating states, runtime (simple display is fine)</li>
+            <li>Black‑start demo works on command: grid off → ThermoLift on → Edison‑style LED bulb on</li>
+            <li>Press script rehearsed and repeatable (run it 10x with a checklist)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="parallel">
+      <h2>Two Parallel Tracks (run concurrently)</h2>
+      <p>
+        The program is built as two coordinated paths with daily alignment: <b>Engineering</b> (build/commission) and
+        <b>Media</b> (museum/story/content). Neither waits for the other.
+      </p>
+
+      <div class="split">
+        <div class="card">
+          <h3>Track A — Engineering (Implementation)</h3>
+          <ul>
+            <li>Garage plant room: workflow lanes, shelving, staging, safe clearances</li>
+            <li>Hydronic distribution: insulated PEX to cassette locations</li>
+            <li>Controls + commissioning: stable operation first, then expand zones</li>
+            <li>M&V integration + black‑start demonstration circuit</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Track B — Media (Narrative + Museum)</h3>
+          <ul>
+            <li>Marketing/content group owns story for the natural gas audience</li>
+            <li>Museum exhibits installed in public rooms (minimal clutter, high meaning)</li>
+            <li>Daily on‑site capture: short clips + progress + data points</li>
+            <li>Press tour choreography: lighting cues + highlights + QR codes</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="engineering">
+      <h2>Engineering Perspective (Implementation Plan)</h2>
+      <p>
+        This is framed intentionally as a <b>standard HVAC/hydronic installation sprint</b>. The emphasis is execution discipline: layout, staging, clear roles, commissioning and a repeatable demo.
+      </p>
+
+      <div class="grid">
+        <div class="card span-7">
+          <h3>Plant Room + Logistics (Garage)</h3>
+          <div class="card" style="padding:12px; margin: 0 0 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.18);">
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+              <div>
+                <div style="font-weight:650; font-size:13px; color: rgba(255,255,255,0.88);">3D Reference Links (Polycam)</div>
+                <div class="small" style="margin-top:4px;">If the preview blocks direct navigation, use <b>Copy</b> and paste into your browser.</div>
+              </div>
+              <span class="badge">External links</span>
+            </div>
+            <div class="hr" style="margin:10px 0;"></div>
+
+            <div style="display:grid; grid-template-columns: 1fr auto; gap:10px; align-items:center;">
+              <div class="small">
+                <b>3D property / site context:</b>
+                <span style="opacity:0.92;">poly.cam/capture/4F65F7D8-B354-47F6-8E64-E793B9A415F1</span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+                <button class="pill" type="button" data-open="https://poly.cam/capture/4F65F7D8-B354-47F6-8E64-E793B9A415F1">Open</button>
+                <button class="pill" type="button" data-copy="https://poly.cam/capture/4F65F7D8-B354-47F6-8E64-E793B9A415F1">Copy</button>
+              </div>
+
+              <div class="small">
+                <b>Target garage installation location:</b>
+                <span style="opacity:0.92;">poly.cam/capture/38B692EF-99B9-45BE-8DB8-E815B376946E</span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+                <button class="pill" type="button" data-open="https://poly.cam/capture/38B692EF-99B9-45BE-8DB8-E815B376946E">Open</button>
+                <button class="pill" type="button" data-copy="https://poly.cam/capture/38B692EF-99B9-45BE-8DB8-E815B376946E">Copy</button>
+              </div>
+
+              <div class="small">
+                <b>Existing oil-fired hot water system (front-of-garage closet):</b>
+                <span style="opacity:0.92;">poly.cam/capture/38B692EF-99B9-45BE-8DB8-E815B376946E</span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+                <button class="pill" type="button" data-open="https://poly.cam/capture/38B692EF-99B9-45BE-8DB8-E815B376946E">Open</button>
+                <button class="pill" type="button" data-copy="https://poly.cam/capture/38B692EF-99B9-45BE-8DB8-E815B376946E">Copy</button>
+              </div>
+            </div>
+
+            <div class="small" id="linkToast" style="margin-top:10px; display:none;">Copied.</div>
+          </div>
+          <ul>
+            <li>Lock the <b>vertical tube</b> location and clearance envelope first (critical dimension)</li>
+            <li>Define staging zones: <span class="kbd">Prototype A</span>, <span class="kbd">Prototype B</span>, spares, tools</li>
+            <li>Install shelving/racking; label storage; keep tour path clean and safe</li>
+            <li>Unloading plan: truck → staging → final position with minimal re‑handling</li>
+          </ul>
+        </div>
+        <div class="card span-5">
+          <h3>Hydronics + Terminals</h3>
+          <ul>
+            <li>Insulated PEX distribution pre‑run where possible</li>
+            <li>Centrix cassette locations selected with condensate elimination/management in mind</li>
+            <li>Hero zones chosen for camera‑friendly airflow proof</li>
+          </ul>
+        </div>
+
+        <div class="card span-6">
+          <h3>M&V (Measurement & Verification)</h3>
+          <ul>
+            <li><b>Industry-spec M&V package</b> using existing equipment and known suppliers (no custom science project)</li>
+            <li>Minimum viable instrumentation: temps, flow, operating state, power where needed</li>
+            <li>Simple press display: <b>one screen</b> with key numbers and states</li>
+            <li><b>Action:</b> re-initiate (“turn back on”) the vendor relationship for the M&V kit and support</li>
+            <li>Owner: electronics + commissioning lead (Sal) with support from integration team</li>
+          </ul>
+        </div>
+
+        <div class="card span-6">
+          <h3>Black‑Start Demo Circuit</h3>
+          <ul>
+            <li>Visible “Edison” prop uses a <b>filament‑style LED bulb</b> for ultra‑low power</li>
+            <li>Scripted sequence: power off → ThermoLift on → bulb on (phone charging backup optional)</li>
+            <li>Safety: keep the demo circuit cleanly labeled and isolated</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="grid">
+        <div class="card span-12 callout">
+          <h3>Engineering tone and expectation</h3>
+          <p>
+            We are not building a research lab — we are installing a heating/cooling system in a house.
+            The sprint is about <b>sequence and coordination</b>, not technical heroics.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <h2>Floor Plans & 3D Reference Views</h2>
+      <p>
+        Reference views are included here for quick orientation (garage install zone, adjacent spaces, and top-view context). Use these alongside the Polycam links in the Engineering section.
+      </p>
+
+      <div class="grid" style="margin-top:12px;">
+        <div class="card span-12">
+          <h3>ALL Floors (PDF)</h3>
+          <p class="small" style="margin:0 0 10px;">
+            Full multi-floor plan set for 5 Ganna Lane, including room labels and dimensions.
+            If the embedded preview can’t open the PDF, use <b>Copy</b> and paste into your browser.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="pill" type="button" data-open="/mnt/data/all_floors_5_ganna_lane_huntington_station_with_dim (1).pdf">Open PDF</button>
+            <button class="pill" type="button" data-copy="/mnt/data/all_floors_5_ganna_lane_huntington_station_with_dim (1).pdf">Copy PDF Path</button>
+            <span class="badge">Local file</span>
+          </div>
+          <div class="hr"></div>
+          <div class="small" style="opacity:0.95;">
+            <b>Embedded viewer</b> (may be blocked in some previews):
+          </div>
+          <div style="margin-top:10px; border-radius: 14px; overflow:hidden; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.18);">
+            <object data="/mnt/data/all_floors_5_ganna_lane_huntington_station_with_dim (1).pdf" type="application/pdf" width="100%" height="520">
+              <div style="padding:14px;">
+                <div style="font-weight:650; margin-bottom:6px;">PDF preview unavailable in this viewer.</div>
+                <div class="small">Use the <b>Open PDF</b> button above, or copy the path and open it in a new tab.</div>
+              </div>
+            </object>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery" aria-label="Floor plan and reference image gallery">
+        <div class="gitem">
+          <h4>Garage — Side perspective (with dimensions)</h4>
+          <p>Useful for clearance checks and staging layout discussions.</p>
+          <img alt="Garage side perspective with dimensions" data-title="Garage — Side perspective (with dimensions)" src="/mnt/data/Garage Side Persepctive with Dimensions.jpg" />
+        </div>
+
+        <div class="gitem">
+          <h4>Garage — Top view (with dimensions)</h4>
+          <p>Use this for racking, aisle widths, and the tube clearance envelope.</p>
+          <img alt="Garage top view with dimensions" data-title="Garage — Top view (with dimensions)" src="/mnt/data/Garage Top View with Dimensions.jpg" />
+        </div>
+
+        <div class="gitem">
+          <h4>Garage — Top view (clean)</h4>
+          <p>Fast reference for install zone footprint without markup.</p>
+          <img alt="Garage top view" data-title="Garage — Top view (clean)" src="/mnt/data/Garage Top View.jpg" />
+        </div>
+
+        <div class="gitem">
+          <h4>Full floor — Top view blueprint (no dimensions)</h4>
+          <p>Orientation-only overview of the full floor plan for perspective.</p>
+          <img alt="5 Ganna Lane top view blueprint" data-title="Full floor — Top view blueprint" src="/mnt/data/5 Ganna Lane Top View Blue Print.png" />
+        </div>
+      </div>
+
+      <p class="small" style="margin-top:12px;">
+        If you want the original PDFs embedded directly on this page, upload the PDFs here and I’ll add an inline PDF viewer section.
+      </p>
+    </section>
+
+    <section id="media">
+      <h2>Media Implementation & Museum Narrative</h2>
+      <p>
+        The house becomes a <b>walk‑through story</b>: curated exhibits in public rooms, daily content capture, and a coherent narrative tailored to the natural gas world.
+      </p>
+
+      <div class="grid">
+        <div class="card span-6">
+          <h3>Media/Marketing Group (core responsibilities)</h3>
+          <ul>
+            <li>Own the narrative: origins → prototypes → validation → today’s black‑start capability</li>
+            <li>Produce the press story + talking points + room-by-room experience</li>
+            <li>Capture daily progress: short clips + “what happened today” updates</li>
+            <li>Curate and install museum visuals across public areas</li>
+          </ul>
+        </div>
+
+        <div class="card span-6">
+          <h3>Museum Design Rules (keep it meaningful)</h3>
+          <ul>
+            <li>Each public room gets <b>one exhibit moment</b> (1–3 items max)</li>
+            <li>Every exhibit answers: what changed, what was proven, what came next</li>
+            <li>Use QR codes for 60–90s clips (deeper story without clutter)</li>
+            <li>“Hydronic vs mini‑split” callouts via lighting cues during the walkthrough</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:12px;">
+        <div class="card span-7">
+          <h3>Narrative Arc (ThermoLift story spine)</h3>
+          <div class="timeline">
+            <div class="titem">
+              <div class="num">1</div>
+              <div class="body">
+                <div class="title">Origins: Stony Brook</div>
+                <div class="desc">Empty office → early team formation → MBA student support to frame the natural gas case.</div>
+              </div>
+            </div>
+            <div class="titem">
+              <div class="num">2</div>
+              <div class="body">
+                <div class="title">Momentum: Conferences + Grants</div>
+                <div class="desc">Early visibility, NYS / DOE-related support, and milestone events that legitimized the work.</div>
+              </div>
+            </div>
+            <div class="titem">
+              <div class="num">3</div>
+              <div class="body">
+                <div class="title">Deep development</div>
+                <div class="desc">Prototype evolution: burner head configurations, hydrogen combustion work, tubular reactor.</div>
+              </div>
+            </div>
+            <div class="titem">
+              <div class="num">4</div>
+              <div class="body">
+                <div class="title">Validation: ORNL results</div>
+                <div class="desc">COP outcome (incl. transmission limitations), followed by transmission changes and improvements.</div>
+              </div>
+            </div>
+            <div class="titem">
+              <div class="num">5</div>
+              <div class="body">
+                <div class="title">Now: Natural gas cooling + black start</div>
+                <div class="desc">Integrated system demonstration: meaningful data + resilient operation with on-demand black start.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card span-5">
+          <h3>Suggested Museum Room Map</h3>
+          <ul>
+            <li><b>Entryway:</b> “The thesis” — why gas cooling + resilience matters</li>
+            <li><b>Living room:</b> Edison bulb + black‑start moment</li>
+            <li><b>Kitchen/Dining:</b> real-home use: comfort + DHW</li>
+            <li><b>Hall/Stairs:</b> prototype evolution timeline wall</li>
+            <li><b>Upstairs office:</b> Stony Brook origins + students + early narrative</li>
+          </ul>
+          <p class="small">Keep it sparse, intentional, and camera-friendly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="comms">
+      <h2>“Central Brain” Communications (Daily Newsflash)</h2>
+      <p>
+        To prevent dropped balls across engineering, trades, partners, and media: publish one shared daily update — short, visual, and honest.
+      </p>
+
+      <div class="grid">
+        <div class="card span-6">
+          <h3>Daily Newsflash (30–90 seconds)</h3>
+          <ul>
+            <li>What happened today (good or bad)</li>
+            <li>What happens tomorrow</li>
+            <li>One visual (house clip) + one data point (if available)</li>
+            <li>Auto-shared to stakeholder list; archived as the project record</li>
+          </ul>
+        </div>
+        <div class="card span-6">
+          <h3>Why it works</h3>
+          <ul>
+            <li>Creates shared situational awareness across all contributors</li>
+            <li>Reduces coordination overhead and prevents rumor/misalignment</li>
+            <li>Builds the press/media library automatically as the sprint unfolds</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <h2>Team & Roles (Execution + Supervision)</h2>
+      <p>
+        The plan assumes clear ownership, a site commander, and active supervision/communication with skilled trades and partners.
+      </p>
+
+      <div class="grid">
+        <div class="card span-6">
+          <h3>Core Engineering Contributors</h3>
+          <ul>
+            <li><b>Akshay Jadhav</b> — Chief Engineer (execution authority)</li>
+            <li><b>Nick Allen</b> — Mechanical lead (hardware handling, assembly/disassembly)</li>
+            <li><b>Sal</b> — Electronics + turn-on + M&V integration</li>
+            <li>Support: Christos, Adrian, Erica; input from Sean Convey, Jonathan Haas; optional support from David Yates; EE support from Will</li>
+          </ul>
+        </div>
+
+        <div class="card span-6">
+          <h3>Trades / Partners (Supervision Mode)</h3>
+          <ul>
+            <li><b>Local 1 Plumbers Union</b> — supervision & install execution</li>
+            <li><b>Neal Skadel</b> — field supervision touchpoint (union coordination + on-site execution discipline)</li>
+            <li><b>Sylvia (Con Edison)</b> — supervisory oversight for utility alignment and stakeholder confidence</li>
+            <li><b>Gas Technology Institute (GTI) representative</b> — <b>quality control</b>, <b>protocol validation</b>, and deep, granular understanding of the project approach</li>
+            <li><b>Quality gates:</b> pre‑commission checklist → M&V protocol review → demo script rehearsal sign‑off</li>
+            <li>Goal: one communications owner maintains a consistent line of updates to all parties</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+      <div class="grid">
+        <div class="card span-12">
+          <h3>Operating Zones (“Separation of church and state”)</h3>
+          <ul>
+            <li><b>Upstairs:</b> residence zone (private) — bedrooms + engineering office</li>
+            <li><b>Downstairs:</b> demo/working zone (semi‑public)</li>
+            <li><b>Garage:</b> restricted plant room — safe workflow, tour path, clear signage</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sprint">
+      <h2>3‑Week Sprint Plan (Minimum Viable Show‑Ready)</h2>
+      <p>
+        This plan focuses on the minimum scope required to demonstrate the full story: heating + cooling + DHW + black‑start moment + museum experience.
+      </p>
+
+      <div class="grid">
+        <div class="card span-4">
+          <h3>Week 1 — Prep & Pre‑Install</h3>
+          <ul>
+            <li>Lock garage layout + tube clearance</li>
+            <li>Install shelving/staging zones</li>
+            <li>Pre‑run PEX routes where possible</li>
+            <li>Install Apple Home hubs + key lighting controls</li>
+            <li>Media: collect assets, draft exhibit panels, plan filming</li>
+          </ul>
+        </div>
+        <div class="card span-4">
+          <h3>Week 2 — Delivery & Integration</h3>
+          <ul>
+            <li>Receive/unload into pre‑labeled zones</li>
+            <li>Tie in to headers/manifolds</li>
+            <li>Commission MVP zones (1 heat + 1 cool + DHW proof)</li>
+            <li>Bring M&V online</li>
+            <li>Media: install museum panels, film interviews + build progress</li>
+          </ul>
+        </div>
+        <div class="card span-4">
+          <h3>Week 3 — Commission & Rehearse</h3>
+          <ul>
+            <li>Stabilize operation and expand zones safely</li>
+            <li>Lock demo script and run it 10x</li>
+            <li>Black‑start: Edison bulb moment repeatable</li>
+            <li>Finalize press tour path + lighting cues</li>
+            <li>Media: flagship cut + shorts + press kit package</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="next">
+      <h2>Immediate Next Steps (Start Now)</h2>
+      <p>These items unlock execution immediately, without waiting.</p>
+
+      <div class="grid">
+        <div class="card span-6">
+          <h3>Engineering inputs</h3>
+          <ul>
+            <li>Provide the two floor plans: Paul’s 3D plan + Matt London plan</li>
+            <li>Confirm hero zones + cassette locations (condensate-safe/managed)</li>
+            <li>Confirm the black‑start bulb location + demo path for visitors</li>
+            <li>Assign a <b>site commander</b> for daily decision-making</li>
+            <li>Re-initiate M&V vendor relationship (turn back on) + confirm industry-spec instrumentation package and support</li>
+          </ul>
+        </div>
+
+        <div class="card span-6">
+          <h3>Media inputs</h3>
+          <ul>
+            <li>Create the marketing group roster (producer, editor, shooter, designer)</li>
+            <li>Asset harvest: photos/docs from Stony Brook → grants → ORNL → today</li>
+            <li>Define 4–6 museum rooms; keep it sparse and meaningful</li>
+            <li>Set up the daily newsflash workflow (capture → post → archive)</li>
+          </ul>
+        </div>
+
+        <div class="card span-12 callout">
+          <h3>One-line rallying cry</h3>
+          <p style="margin:0; color: rgba(255,255,255,0.88)">
+            <b>Make ThermoLift work like a normal HVAC install — and make the story feel inevitable.</b>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built from the project conversation: engineering + media parallel execution, 3‑week show‑ready target, museum narrative, and daily “central brain” updates.
+    </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <div class="lightbox-card" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <div class="lightbox-head">
+          <div class="lightbox-title" id="lightboxTitle">Reference</div>
+          <button class="lightbox-close" id="lightboxClose" type="button">Close ✕</button>
+        </div>
+        <div class="lightbox-body">
+          <img id="lightboxImg" alt="Reference image" />
+        </div>
+      </div>
+    </div>
+
+    <script>
+  // --- Mini sanity checks ("tests") ---
+  // These run in the console and help catch broken DOM wiring.
+  console.assert(document.querySelector('.nav') !== null, 'TEST: nav exists');
+  console.assert(document.getElementById('lightbox') !== null, 'TEST: lightbox exists');
+  console.assert(document.querySelectorAll('a[href^="#"]').length > 0, 'TEST: internal anchor links exist');
+
+  // Some embedded/Canvas previews can ignore hash navigation.
+  // This ensures the top nav always scrolls to the right section.
+  (function () {
+    function onNavClick(e) {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (!href || href === '#' || href === '#top') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { history.replaceState(null, '', href); } catch (_) {}
+    }
+    document.addEventListener('click', onNavClick, { passive: false });
+  })();
+
+  // Lightbox for floor plan images
+  (function () {
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbTitle = document.getElementById('lightboxTitle');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    function openLb(title, src) {
+      if (!lb || !lbImg || !lbTitle) return;
+      lbTitle.textContent = title || 'Reference';
+      lbImg.src = src;
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+    }
+    function closeLb() {
+      if (!lb || !lbImg) return;
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+      lbImg.src = '';
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeLb);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+    document.addEventListener('click', (e) => {
+      const img = e.target.closest('.gallery img');
+      if (img) {
+        openLb(img.getAttribute('data-title') || img.alt, img.getAttribute('src'));
+        return;
+      }
+      if (lb && e.target === lb) closeLb();
+    });
+  })();
+
+  // External links: Canvas preview often blocks navigation + clipboard.
+  // Strategy:
+  // - Try to open.
+  // - If blocked, show a prompt with the URL so the user can copy manually.
+  (function () {
+    const toast = document.getElementById('linkToast');
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => { toast.style.display = 'none'; }, 1800);
+    }
+
+    function showPrompt(url) {
+      // prompt is the most reliable “copy surface” inside restricted previews
+      try {
+        window.prompt('Copy this URL:', url);
+      } catch (_) {
+        // As a last resort, just reveal it in the page toast.
+        showToast(url);
+      }
+    }
+
+    function tryOpen(url) {
+      // Attempt same-tab and new-tab. Some sandboxes block both.
+      try {
+        // new tab attempt
+        const w = window.open(url, '_blank');
+        if (!w) {
+          // same tab attempt
+          try { window.location.href = url; } catch (_) {}
+          // if blocked, fall back to prompt
+          showPrompt(url);
+        }
+      } catch (_) {
+        showPrompt(url);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const btnOpen = e.target.closest('button[data-open]');
+      const btnCopy = e.target.closest('button[data-copy]');
+      if (btnOpen) {
+        const url = btnOpen.getAttribute('data-open');
+        if (url) tryOpen(url);
+      }
+      if (btnCopy) {
+        const url = btnCopy.getAttribute('data-copy');
+        if (url) {
+          showPrompt(url);
+          showToast('Opened a copy prompt ✍️');
+        }
+      }
+    });
+
+    // TESTS: Ensure these buttons exist and have URLs
+    const openButtons = document.querySelectorAll('button[data-open]');
+    const copyButtons = document.querySelectorAll('button[data-copy]');
+    console.assert(openButtons.length >= 1, 'TEST: data-open buttons exist');
+    console.assert(copyButtons.length >= 1, 'TEST: data-copy buttons exist');
+    console.assert(Array.from(openButtons).every(b => !!b.getAttribute('data-open')), 'TEST: all data-open buttons have URLs');
+    console.assert(Array.from(copyButtons).every(b => !!b.getAttribute('data-copy')), 'TEST: all data-copy buttons have URLs');
+  })();
+</script>
+
+  </main>
+</body>
+</html>
